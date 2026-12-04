@@ -1,0 +1,15 @@
+from flask import Flask, jsonify
+from db import catalog_count
+
+app = Flask(__name__, static_folder=None)
+
+@app.get("/api/status")
+def status():
+    return jsonify(
+        mode="awaiting configuration rn",
+        catalogcount = catalog_count()
+
+    )
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=6767)
