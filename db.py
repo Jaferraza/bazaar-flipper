@@ -2,7 +2,7 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path as path
 
-Database = path(__file__).with_name ("sratch.sqlite3")
+database = path(__file__).with_name ("scratch.sqlite3")
 
 
 def catalog_count():
