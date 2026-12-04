@@ -14,4 +14,4 @@ def estimate_flip(buy_price, sell_price, quantity):
         "requiredBudget": str(budget.quantize(CENT, rounding=ROUND_HALF_UP))
     }
 
-print(estimate_flip("100", "125", 20))
+estimate_flip()
