@@ -1,5 +1,5 @@
 from flask import Flask, jsonify
-from db import catalog_count
+from db import catalog_count, initialize_database
 
 app = Flask(__name__, static_folder=None)
 
@@ -12,4 +12,5 @@ def status():
     )
 
 if __name__ == "__main__":
+    initialize_database()
     app.run(host="127.0.0.1", port=6767)

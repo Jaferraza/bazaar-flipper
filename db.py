@@ -22,5 +22,16 @@ def catalog_count(path=DATABASE):
         row = connection.execute("SELECT COUNT(*) FROM catalog").fetchone()
         return row[0]
 
+def list_catalog():
+    with closing(sqlite3.connect(DATABASE)) as connection:
+        rows = connection.execute(
+            "SELECT item_id, display_name FROM catalog ORDER BY display_name, item_id"
+        ).fetchall()
+
+    items = []
+    for item_id, display_name in rows:
+        items.append({"itemId": item_id, "displayName": display_name})
+    return items
+
 initialize_database()
 print(catalog_count())
