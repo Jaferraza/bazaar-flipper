@@ -1,0 +1,33 @@
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+from craftersapi import CatalogError, RateLimitError, fetch_catalog
+from db import initialize_database, reserve_catalog_request, save_catalog, save_rate_limit
+
+def read_key():
+    env_file = Path(__file__).with_name(".env")
+    load_dotenv(env_file, override=False)
+    key = os.environ.get("CRAFTERSMC_API_KEY", "").strip()
+    if key and any(not 33 <= ord(character) <= 126 for character in key):
+        raise ValueError("api contains invalid chars")
+    return key
+
+def main():
+    try:
+        key = read_key()
+    except (OSError, ValueError):
+        raise SystemExit("could not read the craftersmc api key") from None
+    if not key:
+        raise SystemExit("please set craftersmc api key")
+    initialize_database()
+    if not reserve_catalog_request():
+        raise SystemExit("Catalog import is paused by request limit, try again later")
+    try:
+        item_ids = fetch_catalog(key)
+    except RateLimitError as error:
+        raise SystemExit(str(error)) from None
+
+    save_catalog(item_ids)
+    print(f"Saved {len(item_ids)} catalog items!")
+
+main()

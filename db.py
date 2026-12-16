@@ -93,3 +93,4 @@ def save_catalog(item_ids):
                 """,
                 (time(),),
             )
+           
