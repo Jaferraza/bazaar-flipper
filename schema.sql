@@ -36,8 +36,6 @@ ON upstream_attempts (attempted_at)
 ;
 CREATE TABLE refresh_state (
     id INTEGER PRIMARY KEY CHECK (id = 1),
-    retry_at REAL NOT NULL DEFAULT 0,
-    rate_limit_count INTEGER NOT NULL DEFAULT 0,
     catalog_attempt REAL,
     catalog_success REAL,
     last_tick REAL,
